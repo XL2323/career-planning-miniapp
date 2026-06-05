@@ -1,0 +1,117 @@
+<view class="chat-page" style="--page-height: {{pageHeight}}; --status-bar: {{statusBarH}};">
+  <!-- 顶部栏 -->
+  <view class="chat-header">
+    <view class="header-title-group">
+      <text class="header-title">AI 助手</text>
+    </view>
+    <view class="header-avatar" bindtap="goProfile">
+      <image wx:if="{{userInfo && userInfo.avatarUrl}}" class="h-avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <text wx:else class="h-avatar-emoji">🙋</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-list"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{scrollToView}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <!-- 欢迎区域 -->
+    <view class="welcome-area" wx:if="{{messages.length <= 1 && !loading}}">
+      <view class="welcome-brand">
+        <view class="brand-icon">
+          <view class="brand-glow"></view>
+          <text class="brand-emoji">🎓</text>
+        </view>
+        <text class="brand-title">北邮生涯规划助手</text>
+        <text class="brand-desc">你的智能学业与职业规划伙伴</text>
+      </view>
+      <view class="suggestions">
+        <text class="suggest-title">试试问我</text>
+        <view class="suggest-chips">
+          <view class="suggest-chip" catchtap="tapSuggestion" data-text="计算机专业有哪些就业方向？">
+            <text>💼 计算机专业有哪些就业方向？</text>
+          </view>
+          <view class="suggest-chip" catchtap="tapSuggestion" data-text="如何准备大厂技术面试？">
+            <text>🚀 如何准备大厂技术面试？</text>
+          </view>
+          <view class="suggest-chip" catchtap="tapSuggestion" data-text="北邮有哪些创业扶持政策？">
+            <text>🏫 北邮有哪些创业扶持政策？</text>
+          </view>
+          <view class="suggest-chip" catchtap="tapSuggestion" data-text="简历怎么写才能突出亮点？">
+            <text>📝 简历怎么写才能突出亮点？</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="msg-list-inner" wx:else>
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="msg-row ai" wx:if="{{item.role === 'ai'}}" bindlongpress="copyMessage" data-content="{{item.content}}">
+          <view class="avatar ai-avatar">
+            <text class="avatar-emoji">🤖</text>
+          </view>
+          <view class="msg-content">
+            <view class="bubble ai-bubble">
+              <block wx:if="{{item.segments}}">
+                <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="*this">
+                  <text wx:if="{{seg.type === 'text'}}" class="bubble-text" user-select>{{seg.content}}</text>
+                  <text wx:else class="post-ref" data-id="{{seg.postId}}" catchtap="goPostDetail">📌 查看帖子</text>
+                </block>
+              </block>
+              <text wx:else class="bubble-text" user-select>{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="msg-row user" wx:else>
+          <view class="msg-content">
+            <view class="bubble user-bubble">
+              <text class="bubble-text" user-select>{{item.content}}</text>
+            </view>
+          </view>
+          <view class="avatar user-avatar">
+            <image wx:if="{{userInfo && userInfo.avatarUrl}}" class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+            <text wx:else class="avatar-emoji">🙋</text>
+          </view>
+        </view>
+      </block>
+      <view class="msg-row ai" wx:if="{{loading}}">
+        <view class="avatar ai-avatar">
+          <text class="avatar-emoji">🤖</text>
+        </view>
+        <view class="msg-content">
+          <view class="bubble ai-bubble loading-bubble">
+            <view class="typing-dots">
+              <view class="dot"></view>
+              <view class="dot"></view>
+              <view class="dot"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view id="msg-bottom" style="height:4rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入区 -->
+  <view class="input-area">
+    <view class="input-row">
+      <input
+        class="msg-input"
+        placeholder="输入你的问题..."
+        value="{{inputValue}}"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        confirm-type="send"
+        adjust-position="{{true}}"
+      />
+      <view class="send-btn {{inputValue && !loading ? 'active' : ''}}" catchtap="sendMessage">
+        <text class="send-icon">↑</text>
+      </view>
+    </view>
+  </view>
+</view>

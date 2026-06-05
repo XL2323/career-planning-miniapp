@@ -1,0 +1,387 @@
+.community-page {
+  display: flex;
+  flex-direction: column;
+  height: var(--page-height, 100vh);
+  background-color: #f0f4f8;
+}
+
+.community-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  padding-top: calc(24rpx + var(--status-bar-height, 44rpx));
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.header-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  overflow: hidden;
+  background: #e8ecf1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.h-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.h-avatar-emoji {
+  font-size: 24rpx;
+}
+
+.header-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.header-sub {
+  font-size: 22rpx;
+  color: #8899aa;
+  letter-spacing: 2rpx;
+}
+
+.post-btn {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 12rpx 22rpx;
+  background: linear-gradient(135deg, #4a90d9 0%, #3b82f6 100%);
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.22);
+}
+
+.post-btn-icon {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.post-btn-text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.post-list {
+  flex: 1;
+  padding: 16rpx 24rpx;
+  box-sizing: border-box;
+}
+
+/* 骨架屏 */
+.skeleton-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(90deg, #e8ecf1 25%, #f0f4f8 50%, #e8ecf1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-line {
+  height: 20rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(90deg, #e8ecf1 25%, #f0f4f8 50%, #e8ecf1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  margin-bottom: 12rpx;
+}
+
+.skeleton-line.w-40 { width: 40%; }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-100 { width: 90%; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* 空态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 160rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #8899aa;
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  padding: 14rpx 44rpx;
+  background: linear-gradient(135deg, #4a90d9 0%, #3b82f6 100%);
+  color: #fff;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 帖子卡片 */
+.post-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+.post-delete {
+  position: absolute;
+  top: 20rpx;
+  right: 24rpx;
+  z-index: 2;
+  font-size: 28rpx;
+  opacity: 0.5;
+}
+
+.post-delete:active {
+  opacity: 1;
+}
+
+.post-header {
+  margin-bottom: 18rpx;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.author-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 34rpx;
+  background: #edf0f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.author-badge {
+  font-size: 20rpx;
+  color: #3b82f6;
+  background: #eff6ff;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.post-time {
+  font-size: 22rpx;
+  color: #8899aa;
+}
+
+.post-body {
+  margin-bottom: 20rpx;
+}
+
+.post-text {
+  font-size: 29rpx;
+  color: #2a2a3e;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 16rpx;
+}
+
+.post-image {
+  width: 210rpx;
+  height: 210rpx;
+  border-radius: 12rpx;
+  background: #e8ecf1;
+}
+
+.post-image.single {
+  width: 400rpx;
+  height: 300rpx;
+}
+
+/* 互动栏 */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 48rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #edf0f4;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 0;
+  transition: transform 0.15s;
+}
+
+.action-item:active {
+  transform: scale(0.9);
+}
+
+.action-item.liked {
+  animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.action-icon {
+  font-size: 28rpx;
+}
+
+.action-count {
+  font-size: 24rpx;
+  color: #667788;
+  font-weight: 500;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #667788;
+}
+
+/* 评论预览 */
+.post-comments {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  background: #f7f9fb;
+  border-radius: 14rpx;
+}
+
+.comment-item {
+  margin-bottom: 8rpx;
+  line-height: 1.6;
+}
+
+.comment-item:last-child {
+  margin-bottom: 0;
+}
+
+.comment-avatar {
+  font-size: 22rpx;
+  margin-right: 4rpx;
+}
+
+.comment-author {
+  font-size: 24rpx;
+  color: #3b82f6;
+  font-weight: 600;
+  margin-right: 10rpx;
+}
+
+.comment-content {
+  font-size: 25rpx;
+  color: #4a5568;
+}
+
+/* 评论输入 */
+.comment-input-box {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding: 12rpx 16rpx;
+  background: #f7f9fb;
+  border-radius: 28rpx;
+}
+
+.comment-input {
+  flex: 1;
+  height: 56rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.comment-submit {
+  font-size: 26rpx;
+  color: #3b82f6;
+  font-weight: 600;
+  flex-shrink: 0;
+  padding: 4rpx 8rpx;
+}
+
+.list-footer {
+  padding: 32rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8899aa;
+}

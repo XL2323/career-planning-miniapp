@@ -1,0 +1,36 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <!-- AI 助手 -->
+    <view class="tab-icon" wx:if="{{item.icon === 'ai'}}">
+      <view class="icon-ai {{selected === index ? 'icon-active' : ''}}">
+        <view class="ai-sparkle s1"></view>
+        <view class="ai-sparkle s2"></view>
+        <view class="ai-sparkle s3"></view>
+        <view class="ai-center"></view>
+      </view>
+    </view>
+    <!-- 社区 -->
+    <view class="tab-icon" wx:elif="{{item.icon === 'community'}}">
+      <view class="icon-community {{selected === index ? 'icon-active' : ''}}">
+        <view class="com-dot d1"></view>
+        <view class="com-dot d2"></view>
+        <view class="com-dot d3"></view>
+      </view>
+    </view>
+    <!-- 我的 -->
+    <view class="tab-icon" wx:else>
+      <view class="icon-profile {{selected === index ? 'icon-active' : ''}}">
+        <view class="pf-head"></view>
+        <view class="pf-body"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

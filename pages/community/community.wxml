@@ -1,0 +1,137 @@
+<view class="community-page" style="--status-bar-height: {{statusBarHeight}}; --page-height: {{pageHeight}};">
+  <!-- 顶部栏 -->
+  <view class="community-header">
+    <view class="header-left">
+      <view class="header-avatar" bindtap="goProfile">
+        <image wx:if="{{userInfo && userInfo.avatarUrl}}" class="h-avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="h-avatar-emoji">🙋</text>
+      </view>
+      <view class="header-title-group">
+        <text class="header-title">社区</text>
+        <text class="header-sub">BUPT · 分享与成长</text>
+      </view>
+    </view>
+    <view class="header-right" bindtap="goPost">
+      <view class="post-btn">
+        <text class="post-btn-icon">+</text>
+        <text class="post-btn-text">发帖</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <scroll-view
+    class="post-list"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+    lower-threshold="300"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <!-- 加载骨架屏 -->
+    <view class="skeleton-list" wx:if="{{loading}}">
+      <view class="skeleton-card" wx:for="{{3}}" wx:key="*this">
+        <view class="skeleton-header">
+          <view class="skeleton-avatar"></view>
+          <view class="skeleton-line w-40"></view>
+        </view>
+        <view class="skeleton-line w-100"></view>
+        <view class="skeleton-line w-60"></view>
+      </view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="empty-state" wx:if="{{!loading && posts.length === 0}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-title">还没有帖子</text>
+      <text class="empty-desc">成为第一个分享的人吧</text>
+      <view class="empty-btn" bindtap="goPost">发布第一帖</view>
+    </view>
+
+    <!-- 帖子卡片 -->
+    <view class="post-card" wx:for="{{posts}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <!-- 删除按钮（仅作者可见） -->
+      <view class="post-delete" wx:if="{{item.authorId === userId}}" data-id="{{item.id}}" catchtap="deletePost">
+        <text>🗑</text>
+      </view>
+      <!-- 帖子头部 -->
+      <view class="post-header">
+        <view class="post-author">
+          <view class="author-avatar">{{item.author.avatar}}</view>
+          <view class="author-info">
+            <view class="author-row">
+              <text class="author-name">{{item.author.name}}</text>
+              <text class="author-badge">{{item.author.badge}}</text>
+            </view>
+            <text class="post-time">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 帖子正文 -->
+      <view class="post-body">
+        <text class="post-text" user-select>{{item.content}}</text>
+        <!-- 图片（预留） -->
+        <view class="post-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            src="{{img}}"
+            mode="aspectFill"
+            class="post-image {{item.images.length === 1 ? 'single' : ''}}"
+          />
+        </view>
+      </view>
+
+      <!-- 互动栏 -->
+      <view class="post-actions">
+        <view class="action-item {{item.liked ? 'liked' : ''}}" data-id="{{item.id}}" catchtap="onLike">
+          <text class="action-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+          <text class="action-count" wx:if="{{item.likes > 0}}">{{item.likes}}</text>
+        </view>
+        <view class="action-item" data-id="{{item.id}}" catchtap="onToggleComment">
+          <text class="action-icon">💬</text>
+          <text class="action-count" wx:if="{{item.comments.length > 0}}">{{item.comments.length}}</text>
+        </view>
+        <view class="action-item">
+          <text class="action-icon">↗️</text>
+          <text class="action-text">分享</text>
+        </view>
+      </view>
+
+      <!-- 评论预览 -->
+      <view class="post-comments" wx:if="{{item.comments.length > 0}}">
+        <view class="comment-item" wx:for="{{item.comments}}" wx:for-item="comment" wx:key="id">
+          <text class="comment-avatar">{{comment.author.avatar}}</text>
+          <text class="comment-author">{{comment.author.name}}</text>
+          <text class="comment-content">{{comment.content}}</text>
+        </view>
+      </view>
+
+      <!-- 评论输入框 -->
+      <view class="comment-input-box" wx:if="{{item.showCommentInput}}">
+        <input
+          class="comment-input"
+          placeholder="写下你的评论..."
+          value="{{item.commentInput}}"
+          data-id="{{item.id}}"
+          bindinput="onCommentInput"
+          bindconfirm="onSubmitComment"
+          confirm-type="send"
+          focus
+        />
+        <text class="comment-submit" data-id="{{item.id}}" bindtap="onSubmitComment">发送</text>
+      </view>
+    </view>
+
+    <!-- 底部加载提示 -->
+    <view class="list-footer">
+      <text wx:if="{{!hasMore && posts.length > 0}}">— 已经到底了 —</text>
+      <text wx:elif="{{hasMore && posts.length > 0}}">加载中...</text>
+    </view>
+  </scroll-view>
+</view>
