@@ -132,6 +132,6 @@ app.post('/api/chat', async (req, res) => {
   }
 })
 
-app.listen(port, () => {
-  console.log(`Career planning backend running on http://localhost:${port}`)
+app.listen(80, '0.0.0.0', () => {
+  console.log(`Career planning backend running on http://0.0.0.0:80`)
 })
